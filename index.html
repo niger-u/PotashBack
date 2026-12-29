@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PotashBack</title>
+<meta name="claude:search" content="Project website for PotashBack, a study on washing potash out of rice straw before it leaves the field. Scrolling plays a story on a 3D block of paddy field: rain falls, pink potash crystals sink into the soil, and the straw lifts away in sheaves. Visitors can add water, turn the block, compare years of rain, look up a district in Odisha or West Bengal, and try a voice call for farmers.">
+<meta name="description" content="Rice straw carries fertiliser off the field. PotashBack studies how little water it takes to wash it back into the soil first.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="PotashBack"><meta property="og:description" content="Take the straw. Leave the potash."><meta property="og:image" content="images/preview.jpg">
+<link rel="stylesheet" href="css/styles.css">
+</head><body>
+<header class="story" id="top">
+<i class="stop" id="how" style="top:200vh"></i><i class="stop" id="try" style="top:500vh"></i>
+<div class="stage">
+<div class="sky storm"></div><div class="sky warm"></div>
+<canvas id="field" tabindex="0" role="img" aria-label="A 3D block of rice field with straw on top and soil below. Drag, or use the left and right arrow keys, to turn it."></canvas>
+<nav class="nav w" aria-label="Main"><a href="#top">PotashBack</a><a href="#try">Try it</a><a href="#why">Why it matters</a><a href="#rain">Rain</a><a href="#call">Voice call</a><a href="#proof">Evidence</a></nav>
+<div class="panel on"><h1>Take the straw.<br>Leave the potash.</h1><p>Rice straw carries fertiliser off the field. A little water can wash it back into the soil first. Scroll to see how.</p></div>
+<div class="panel"><h2>The potash is in the straw</h2><p>Potash is the fertiliser that helps rice stand strong. These pink crystals show it. After harvest, most of it sits in the straw, not the grain.</p></div>
+<div class="panel"><h2 class="vh">Wet it</h2><b class="fig" id="pc">0%</b><p id="pcs"></p><p class="note">An early model from published studies, for 2.2 tonnes of straw per hectare. Our lab results will replace it.</p></div>
+<div class="panel"><h2>Dry it</h2><p>Let the sun do the work. Straw that stays damp can go mouldy, so this step matters most to the farmer.</p></div>
+<div class="panel"><h2>Take the straw. Most of the potash stays.</h2><p>Sell it, feed it to cattle or store it. Some potash still leaves with it, but most is back in the soil.</p></div>
+<div class="panel"><h2>Now you make it rain</h2><p><label for="mm">Drag to add water, and drag the field to turn it.</label></p><input type="range" id="mm" min="0" max="30" value="0" step="1"><p style="font-weight:600"><output id="res" for="mm" aria-live="polite"></output></p><p class="note" id="rng"></p></div>
+<ol class="rail" id="rail" aria-label="Story steps"></ol>
+</div></header>
+<main>
+<section class="sec w" id="why"><div class="pair"><h2>Sell the straw, and the soil pays</h2><p>When straw is sold or fed to cattle, its potash leaves with it. If it isn't put back, the soil has a little less to give the next crop.</p></div>
+<div class="plant"><svg id="plant" viewBox="0 0 1200 130" role="img" aria-label="A rice plant laid flat, with 85 percent of its length marked as straw"></svg><div class="pl"><span><b>85% or more</b>of the plant's potash is in the straw <a href="https://link.springer.com/article/10.1007/s13593-021-00728-6">(source)</a></span><span><b>The rest</b>is in the grain</span></div></div>
+<div class="dist"><div><div class="cr" id="od"></div><p><b>All 30 Odisha districts</b> lose potash on rice land if all the straw is taken.</p></div><div><div class="cr" id="wb"></div><p><b>16 of 18 West Bengal districts</b> lose it too.</p></div></div>
+<p class="note" style="margin-top:26px;color:#d3cac2">Our estimates from ICRISAT district data, 2010 to 2015. They are not soil tests.</p>
+<div class="gain"><div><h3>Better for the soil</h3><p>The potash stays in the field, as long as the water stays inside the bund.</p></div><div><h3>Better for the buyer</h3><p>Potassium makes straw ash melt and foul boilers. In a <a href="https://agronomy-rice.ucdavis.edu/sites/g/files/dgvnsk11966/files/media/documents/On%20the%20properties%20of%20washed%20straw.pdf">California study</a>, washed straw ash resisted melting at much higher temperatures.</p></div></div></section>
+<section class="sec w" id="rain"><div class="pair"><h2>Some years, rain does the job for free</h2><p>Each tube is one year. The water level is the share of districts where November and December rain was enough. In 2010 every Odisha district had enough. In 2011 almost none did. One poster can't cover both.</p></div>
+<fieldset class="pick" id="pick"><legend>If 1 kg of straw needs</legend><label><input type="radio" name="n" value="20"><span>20 litres</span></label><label><input type="radio" name="n" value="40" checked><span>40 litres</span></label><label><input type="radio" name="n" value="80"><span>80 litres</span></label></fieldset>
+<div class="yr"><h3>Odisha</h3><div class="tb" id="yo" role="img"></div><h3>West Bengal</h3><div class="tb" id="yw" role="img"></div></div>
+<p class="say">In <label for="di" class="vh">District</label><select id="di"></select> <span id="ds" aria-live="polite"></span></p>
+<p class="note" style="margin-top:34px">This is a first simulation. We don't yet know which amount is right for local straw. Our lab test is designed to find out. The rain data is monthly, so some rain may have fallen before harvest. Dashed tubes have no data.</p></section>
+<section class="sec w" id="call"><div class="pair"><h2>Advice you can hear, not read</h2><p>For farmers who can't read, or would rather listen. They give a missed call, PotashBack rings back, and every answer is a single key. Turn your sound on and try it.</p></div><iframe id="fr" src="call.html" title="Working voice call demo" loading="lazy"></iframe></section>
+<section class="sec w" id="proof"><h2>What we know so far</h2><div class="ev" id="ev"></div>
+<div class="goal"><h3>We set the pass mark before the test</h3><p>We'll wash straw from four sellers and measure how much of its water-soluble potassium comes out. We'll report the result, pass or fail.</p><svg id="goal" viewBox="0 0 1100 250" role="img" aria-label="Pass: at least 70 percent released with 40 litres per kg or less. Fail: under 50 percent released even at 80 litres per kg."></svg></div>
+<div class="fq"><h2>Fair questions</h2><div id="faq"></div></div></section></main>
+<footer class="w"><p><b>PotashBack</b> is a student research project. The advice hasn't been tested in a field, so please don't use it on a real crop yet.</p></footer>
+<script src="js/data.js"></script><script src="vendor/three.min.js"></script><script src="js/field.js"></script><script src="js/main.js"></script>
+</body></html>
