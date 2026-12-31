@@ -1,59 +1,43 @@
 # PotashBack
 
-**Take the straw. Leave the potash.**
+Take the straw. Leave the potash.
 
-![A block of rice field with straw on top and pink potash crystals in the soil](images/preview.jpg)
+Rice straw carries potash, a costly fertiliser, off the field. This project studies a simple way to bring it back: soak the straw in used water, then in clean water, and pour the used water on the field.
 
-Rice straw carries potash, a fertiliser, off the field. PotashBack studies how little water it takes to wash that potash back into the soil before the straw is collected.
+This is a student research project. The method has not been tested on a farm yet.
 
-This is a student research project. **The advice has not been tested in a field, so please don't use it on a real crop yet.**
+## Open the website
 
-## What's in the site
+Open `index.html` in a browser. Nothing needs installing.
 
-- A scroll story on a 3D block of paddy field: wet, dry, take
-- A water slider, driven by an early washing model
-- Rain history for 48 districts in Odisha and West Bengal, 1990 to 2015
-- A voice call demo in Odia, Bengali, Hindi and English
-- What is known, what is estimated and what still needs testing
+To put it online with GitHub Pages: open **Settings**, then **Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 
-## Run it
+## What is in here
 
-There is nothing to install or build. From this folder:
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000. Opening `index.html` directly also works, except for the voice call sound.
-
-To put it online, go to **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-
-## Presenting
-
-Page Down and Page Up move one step at a time, so most presentation clickers work. Drag the field to turn it.
-
-## Files
-
-| File | What it does |
+| Path | What it is |
 |---|---|
-| `index.html` | The page and its text |
-| `css/styles.css` | Layout, colours and type |
-| `js/field.js` | The 3D field |
-| `js/main.js` | Scroll story, washing model, charts and questions |
-| `js/data.js` | Rain and straw estimates |
-| `call.html` | The voice call demo |
-| `audio/` | Placeholder computer voices, one file per language |
+| `index.html` | The page |
+| `css/styles.css` | The design |
+| `js/main.js` | The soaking formula, charts and calculators |
+| `js/data.js` | Straw and rain figures for 48 districts, 1990 to 2015 |
+| `images/` | Pictures made in Blender for this project |
+| `fonts/` | Gabarito, under the SIL Open Font License |
 
-## After the lab test
+## The formula
 
-The washing model is at the top of `js/main.js`. Replace the numbers in `mid`, `low` and `high` with values fitted to the lab results.
+If drained straw holds H litres of water per kg, and it gets W litres of clean water per kg:
 
-## Sources and limits
+- one tub leaves H/W of the dissolved potash behind
+- two tubs, used water first, leave (H/W)²
 
-- District data: ICRISAT District Level Database, 1990 to 2015. Balances are estimates, not soil tests.
-- Rain data is monthly, so some rain may have fallen before harvest.
-- Potassium in rice straw: [review of soil potassium in India](https://link.springer.com/article/10.1007/s13593-021-00728-6)
-- Washing rice straw: [UC Davis study](https://agronomy-rice.ucdavis.edu/sites/g/files/dgvnsk11966/files/media/documents/On%20the%20properties%20of%20washed%20straw.pdf)
-- The translations still need checking by native speakers.
+It assumes the straw soaks long enough. For 5-minute washes of wheat straw it predicts far more removal than was measured.
 
-Uses [three.js](https://threejs.org) (MIT) and the [Anek](https://github.com/EkType/Anek) typefaces (SIL Open Font License). Their licences are in `vendor/` and `fonts/`.
+## Main sources
+
+- Potash in rice straw: [review of soil potassium in India](https://link.springer.com/article/10.1007/s13593-021-00728-6)
+- Water held by soaked straw: [Li and others 2014](https://doi.org/10.1371/journal.pone.0090440)
+- Check of the formula: [Yu and others 2014](https://doi.org/10.1016/j.fuproc.2014.06.030)
+- Washing in steps with reused water: [Singhal and others 2021](https://doi.org/10.1016/j.biortech.2021.125753)
+- Rain on straw in the field: [Bakker and Jenkins 2003](https://doi.org/10.1016/S0961-9534%2803%2900053-9)
+- Potash in cattle urine: [Marumo and others 2024](https://doi.org/10.3168/jdsc.2023-0440)
+- District farm and rain data: ICRISAT District Level Data
