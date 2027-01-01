@@ -32,6 +32,10 @@ If drained straw holds H litres of water per kg, and it gets W litres of clean w
 
 That is the limit for a long soak. For shorter soaks, `js/main.js` adds time: a share `exp(-(minutes / 20.4)^0.451)` of the gap stays open after each soak. The two numbers come from 15 fresh-water washes of wheat straw in two papers. On three results it was not set with, the formula was within 7 points. Rice straw may be faster or slower.
 
+## The salt meter
+
+The meter tool turns a salt reading into grams of potash. It uses 0.28 g of potassium per litre for each 1 dS/m (500 ppm) above clean water, with a range of 0.24 to 0.31. That comes from one wheat straw study and one rice straw study, for soaks of at least 30 minutes. It will be replaced by our own rice straw result.
+
 ## Main sources
 
 - Straw mushroom growing in Odisha: [review, 2025](https://www.researchgate.net/publication/391168344_A_Review_on_Paddy_Straw_Mushroom_Farming_Cultivation_Opportunities_and_Challenges_in_Odisha_India)

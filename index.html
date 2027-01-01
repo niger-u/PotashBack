@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>PotashBack</title>
-<meta name="claude:search" content="Project website for PotashBack, a study on recovering potash from the water that mushroom growers use to soak rice straw. Rendered images of golden straw in white enamel tubs with pink water, and straw mushrooms on a straw bed. Visitors scroll through a two-tub soak, change water, time and squeezing to see how much potash comes out, compare published results, look up district rain, and estimate what a grower pours away in a year.">
+<meta name="claude:search" content="Project website for PotashBack, a study on recovering potash from the water that mushroom growers use to soak rice straw. Rendered images of golden straw in white enamel tubs with pink water, and straw mushrooms on a straw bed. Visitors scroll through a two-tub soak, change water, time and squeezing to see how much potash comes out, compare published results, look up district rain, estimate what a grower pours away in a year, and turn a salt meter reading into grams of potash.">
 <meta name="description" content="Mushroom growers soak rice straw and pour the water away. PotashBack studies how to save the potash in it.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a6a43">
 <meta property="og:title" content="PotashBack"><meta property="og:description" content="Don't pour the potash away."><meta property="og:image" content="images/preview.jpg">
@@ -11,7 +11,7 @@
 <a class="skip" href="#why">Skip to content</a>
 <header class="hero" id="top">
 <div class="shots" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="images/phone/hero-clear.webp"><img src="images/hero-clear.webp" alt="" fetchpriority="high"></picture><picture class="bloom"><source media="(max-width:760px)" srcset="images/phone/hero-pink.webp"><img src="images/hero-pink.webp" alt=""></picture></div>
-<nav class="w" aria-label="Main"><a class="brand" href="#top">PotashBack</a><a href="#how">Method</a><a href="#maths">Maths</a><a href="#proof">Evidence</a><a href="#rain">Rain</a><a href="#worth">Value</a></nav>
+<nav class="w" aria-label="Main"><a class="brand" href="#top">PotashBack</a><a href="#how">Method</a><a href="#maths">Maths</a><a href="#proof">Evidence</a><a href="#rain">Rain</a><a href="#worth">Value</a><a href="#meter">Meter</a></nav>
 <div class="w copy"><h1>Don't pour the potash away</h1><p>Mushroom growers soak rice straw, then drain it. The water they drain holds potash, a fertiliser.</p><a class="btn" href="#how">See how it works</a></div>
 <p class="w cap">Potash is shown in pink so you can see it. Real soak water is brown.</p>
 </header>
@@ -44,6 +44,11 @@
 <section class="cattle" id="worth"><img src="images/salt.webp" alt="A heap of pink potash fertiliser crystals" loading="lazy"><div class="w"><h2>What goes down the drain</h2>
 <p class="say">A grower who sells <label class="vh" for="kgm">Mushrooms sold in a year</label><select id="kgm"></select> of straw mushrooms a year may pour away <b id="cr"></b> of potash.</p><p class="fine" id="cn"></p>
 <p class="big2">Across Odisha, that could be 1,300 to 2,000 tonnes of potash a year, worth about ₹7 to 11 crore.</p><p class="fine">This assumes every grower throws the water away, which we still need to check. It uses <a href="https://www.researchgate.net/publication/391168344_A_Review_on_Paddy_Straw_Mushroom_Farming_Cultivation_Opportunities_and_Challenges_in_Odisha_India">21,500 tonnes of straw mushrooms in 2021-22</a>, 10 to 15 kg of mushrooms from 100 kg of straw, and potash at its shop price.</p></div></section>
+
+<section class="meter" id="meter"><div class="w grid"><div><h2>Dip, read, pour</h2><p>A cheap salt meter could tell a grower how much fertiliser is in the tub, and how much land it can feed.</p>
+<form id="mf"><label for="ps">Soak water reads <span><input id="ps" type="number" inputmode="numeric" min="0" max="20000" step="10" value="2900"> ppm</span></label><label for="pc">Clean water reads <span><input id="pc" type="number" inputmode="numeric" min="0" max="20000" step="10" value="200"> ppm</span></label><label for="pl">Water drained <span><input id="pl" type="number" inputmode="numeric" min="1" max="20000" step="10" value="100"> litres</span></label>
+<label class="chk"><input type="checkbox" id="pf"><span class="box"></span><span>Formalin or a fungicide was added</span></label></form></div>
+<div><svg id="tub" viewBox="0 0 640 400" role="img" aria-label="A salt meter standing in a tub of soak water"></svg><p class="res" id="mr" aria-live="polite"></p><p class="fine" id="mn"></p></div></div></section>
 
 <section class="test" id="test"><div class="w"><h2>We set the pass marks before the test</h2><p class="lead">Straw from four separate sellers, five kinds of wash, and a flame photometer to measure the potassium. A seed test then checks whether the soak water harms plants. We'll report the result either way.</p>
 <dl><div><dt>Two tubs work</dt><dd>if at least 70% of the water-soluble potassium comes out with 10 litres of clean water for each kg.</dd></div><div><dt>Time matters</dt><dd>if soaking removes at least 15 points more than pouring the same water, for all four sellers.</dd></div><div><dt>The idea fails</dt><dd>if two tubs give under 50%, or do no better than one.</dd></div></dl></div></section>

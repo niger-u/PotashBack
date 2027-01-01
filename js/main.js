@@ -1,4 +1,4 @@
-// Page behaviour: scroll story, soaking maths, charts, rain, savings and questions.
+// Page behaviour: scroll story, soaking maths, charts, rain, savings, salt meter and questions.
 (() => {
 const { Y, R } = window.PB_DATA, $ = i => document.getElementById(i), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -63,6 +63,19 @@ $('kgm').innerHTML = [250, 500, 1000, 2000, 5000].map(n => `<option value="${n}"
 function grower() { const y = +$('kgm').value, pot = (rate, share) => y / rate / 1000 * 16.28 * share / 100, one = back(10, 1, HELD.drained, 720), two = back(10, 2, HELD.drained, 180), rs = k => '\u20b9' + (Math.round(k * 57 / 100) * 100).toLocaleString('en-IN'), n = v => Math.round(v).toLocaleString('en-IN');
   $('cr').textContent = `${rs(pot(.15, one))} to ${rs(pot(.1, one))}`; $('cn').textContent = `That is ${n(pot(.15, one))} to ${n(pot(.1, one))} kg of potash, from ${(y / 150).toFixed(1)} to ${(y / 100).toFixed(1)} tonnes of straw. Two 3-hour soaks would save ${n(pot(.15, two))} to ${n(pot(.1, two))} kg with the same water.`; }
 $('kgm').onchange = grower; grower();
+
+// Salt meter to potash. Potassium (g per litre) = RATE x rise in conductivity (dS/m). One dS/m is 500 ppm on common meters.
+// RATE: 0.26 to 0.28 from wheat straw soaked 30 minutes or more (Singhal and others 2021), 0.30 from rice straw (Zarei and others 2025).
+// RATE will be replaced by our own rice straw result. Land is worked out at 30 kg of potash (K2O) per hectare, and shop potash (MOP) is 60% K2O.
+const RATE = [.24, .28, .31];
+$('tub').innerHTML = '<path d="M60 120H580L545 372Q542 392 520 392H120Q98 392 95 372Z" fill="#fff"/><path id="wat" d="M76 170H564L538 362Q536 378 518 378H122Q104 378 102 362Z"/><path d="M50 104H590a14 14 0 0 1 0 28H50a14 14 0 0 1 0-28Z" fill="#1b3f9a"/><g transform="rotate(9 330 190)"><rect x="312" y="150" width="36" height="160" rx="10" fill="#dfe9e4"/><path d="M320 306v34M340 306v34" stroke="#0c3a26" stroke-width="6" stroke-linecap="round"/><rect x="272" y="4" width="116" height="176" rx="26" fill="#0c3a26"/><rect x="286" y="34" width="88" height="56" rx="8" fill="#d9f2c4"/><text id="lcd" x="330" y="73" text-anchor="middle"></text><circle cx="330" cy="126" r="15" fill="#f4c94f"/></g>';
+function meter() {
+  const v = i => Math.max(0, +$(i).value || 0), rise = (v('ps') - v('pc')) / 500, k = f => f * Math.max(0, rise) * v('pl') * 1.2046, n = x => (x < 10 ? Math.round(x * 10) / 10 : x < 100 ? Math.round(x) : Math.round(x / 10) * 10).toLocaleString('en-IN'), g = x => x >= 1000 ? (Math.round(x / 100) / 10).toLocaleString('en-IN') + ' kg' : n(x) + ' g';
+  const [lo, mid, hi] = RATE.map(k), bad = $('pf').checked; $('lcd').textContent = v('ps'); $('wat').setAttribute('fill', `color-mix(in srgb, #c9155f ${Math.round(Math.min(1, Math.max(0, rise) / 7) * 92)}%, #9fd8ee)`);
+  $('mr').textContent = bad ? 'Keep this water off crops.' : rise <= 0 ? 'The soak water must read higher than the clean water.' : `About ${g(mid)} of potash. That's enough for ${n(mid / 3)} square metres.`;
+  $('mn').textContent = bad ? 'The method is only for plain water, or water with lime.' : rise <= 0 ? 'Check both readings.' : `It could be anywhere from ${g(lo)} to ${g(hi)}. The middle figure equals about ${g(mid / .6)} of potash fertiliser from a shop. We worked out the land at 30 kg of potash per hectare. This is a rough guide from two published studies, for straw soaked at least 30 minutes. A salt meter reads every salt, so we'll set it again with our own lab results.`;
+}
+$('mf').oninput = meter; $('mf').onsubmit = e => e.preventDefault(); meter();
 
 $('faq').innerHTML = [["Will the mushrooms still grow?", "We don't know yet. Growers already soak and drain the straw, and our total soaking time matches the best one in an Odisha study. But using a second tub could still change the yield, so it needs its own test."],
 ["Where does the water go now?", "We're asking growers. The guides we read say to drain the straw, but not what to do with the water."],
